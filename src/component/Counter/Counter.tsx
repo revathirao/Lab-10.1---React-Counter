@@ -6,6 +6,15 @@ export function Counter() {
    const [step, setStep] = useState(1); // State to store the step value for increment/decrement.default is 1
    const [saved, setSaved] = useState(false);
 
+   // ------------ RETRIEVE ON MOUNT ----------------
+   useEffect(() => {
+      const savedCount = localStorage.getItem("count");
+      if (savedCount !== null) {
+         setCount(Number(savedCount)); // updates count
+         setHistory([Number(savedCount)]); // updates history
+      }
+   }, []); // empty dependency array -> runs only once on mount
+
    // ---------------- INCREMENT ----------------
    // Increases count by the current step value- (step is a variable)
    // Uses previous state to ensure correct updates
@@ -22,12 +31,7 @@ export function Counter() {
    // ---------------- HISTORY---------------
    // Runs every time 'count' changes
    // Adds the new count value to the history array
-   // useEffect(() => {
-   //    setHistory((prevCount) => [...prevCount, count]);
-   // }, [count]); // Dependency ensures it runs only when count changes
-
    useEffect(() => {
-      // -  setHistory((prevCount) => [...prevCount, count]);
       setHistory((prev) => {
          if (prev[prev.length - 1] === count) return prev;
          return [...prev, count];
@@ -84,15 +88,15 @@ export function Counter() {
          </button>
 
          {/* Step input */}
-         {/* <div>
+         <div>
             Step Value:
             <input
                type="text"
                value={step}
                onChange={(event) => setStep(Number(event.target.value))}
             />
-         </div> */}
-         <p>Step Value: {step}</p>
+         </div>
+         {/* <p>Step Value: {step}</p>*/}
          {saved && <p>Changes saved.</p>}
          <p>Count Hisory</p>
 
