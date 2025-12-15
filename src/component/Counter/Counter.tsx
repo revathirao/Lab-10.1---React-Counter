@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export function Counter() {
    const [count, setCount] = useState(0); // count is the state the current value, setCount is the update
-   const [history, setHistory] = useState<number[]>([]); //State to storehistory of all count of all values initailly empty array
+   const [history, setHistory] = useState<number[]>([0]); //State to storehistory of all count of all values initailly empty array
    const [step, setStep] = useState(1); // State to store the step value for increment/decrement.default is 1
    const [saved, setSaved] = useState(false);
 
@@ -22,9 +22,17 @@ export function Counter() {
    // ---------------- HISTORY---------------
    // Runs every time 'count' changes
    // Adds the new count value to the history array
+   // useEffect(() => {
+   //    setHistory((prevCount) => [...prevCount, count]);
+   // }, [count]); // Dependency ensures it runs only when count changes
+
    useEffect(() => {
-      setHistory((prevCount) => [...prevCount, count]);
-   }, [count]); // Dependency ensures it runs only when count changes
+      // -  setHistory((prevCount) => [...prevCount, count]);
+      setHistory((prev) => {
+         if (prev[prev.length - 1] === count) return prev;
+         return [...prev, count];
+      });
+   }, [count]);
 
    // ---------------- AUTO-SAVE (LOCAL STORAGE) ----------------
    // Saves count to localStorage after 300ms
