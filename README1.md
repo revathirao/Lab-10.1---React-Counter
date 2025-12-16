@@ -1,0 +1,3 @@
+In this lab, React state is used as the single source of truth for the counter value and its history. The counter and history are updated only through user actions such as increment and decrement. The useEffect hook is used to synchronize state with localStorage for persistence. On page load, the saved history is retrieved from localStorage and used to restore the application state. Whenever the counter or history changes, the updated values are automatically saved, ensuring persistence across page refreshes.
+
+LocalStorage is used only for persistence and not for state logic. All calculations and updates are handled by React state, and useEffect serves as a bridge to keep browser storage in sync. This keeps state management and side effects clearly separated.
